@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Video Player</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="player">
+        <!-- 🔙 Back to History (shown only when paused) -->
+        <button class="back-inside" id="backButton" onclick="goToHistory()">← Back</button>
+
+        <video id="video"></video>
+
+        <!-- 🔄 Overlay for Pause/Play Transitions -->
+        <div id="videoOverlay" class="overlay">⏸️</div>
+
+        <!-- 🎮 Custom Controls -->
+        <div class="controls">
+            <button id="playPauseBtn">▶️</button>
+            <span id="currentTime">0:00</span>
+            <input type="range" id="progressBar" value="0" min="0" step="1" />
+            <span id="duration">0:00</span>
+            <button id="muteBtn">🔊</button>
+            <button id="fullscreenBtn">⛶</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function goToHistory() {
+            window.location.href = "history.html";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+body {
+    background-color: #0b0f1a;
+    color: #00cfff;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: left;
+    font-size: 28px;
+    margin: 10px 0 30px 10px;
+    color: #00cfff;
+}
+
+.file-picker {
+    text-align: left;
+    margin-bottom: 10px;
+    padding-left: 10px;
+}
+
+.fancy-btn {
+    background: linear-gradient(135deg, #005eff, #00cfff);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.fancy-btn:hover {
+    background: linear-gradient(135deg, #0040b3, #00aaff);
+}
+
+.history-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: flex-start;
+    /* Align to left */
+    padding: 10px;
+}
+
+.video-card {
+    background: #111d2f;
+    border: 1px solid #007acc;
+    border-radius: 12px;
+    padding: 14px;
+    width: 300px;
+    transition: background-color 0.3s ease;
+}
+
+.video-card:hover {
+    background-color: #162336;
+}
+
+.video-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.video-name {
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: #00cfff;
+}
+
+.video-meta {
+    font-size: 13px;
+    color: #aad9ff;
+}
+
+.empty {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 100px;
+    color: #888;
+}

@@ -1,0 +1,134 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0e0e0e;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.player {
+    position: relative;
+    width: 90%;
+    max-width: 960px;
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    background-color: #1a1a1a;
+    transition: transform 0.2s ease;
+}
+
+video {
+    width: 100%;
+    background: black;
+    display: block;
+}
+
+
+/* 🔄 Pause/Play Overlay */
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 20;
+}
+
+.overlay.show {
+    opacity: 1;
+}
+
+
+/* 🎮 Controls */
+
+.controls {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.controls button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* 🔴 Timeline */
+
+#progressBar {
+    flex: 1;
+    appearance: none;
+    height: 6px;
+    border-radius: 4px;
+    background: #222;
+    outline: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* Red thumb */
+
+#progressBar::-webkit-slider-thumb {
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    background: red;
+    border-radius: 50%;
+    margin-top: -4px;
+    box-shadow: 0 0 4px red;
+}
+
+#progressBar::-moz-range-thumb {
+    background: red;
+    height: 14px;
+    width: 14px;
+    border: none;
+    border-radius: 50%;
+}
+
+
+/* 🔙 Back Button inside player (hidden by default) */
+
+.back-inside {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #00aaff;
+    border: 1px solid #00aaff;
+    cursor: pointer;
+    z-index: 15;
+    display: none;
+    transition: opacity 0.2s ease;
+}
+
+.back-inside:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+}

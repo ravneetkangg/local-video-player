@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch History</title>
+    <link rel="stylesheet" href="history.css" />
+</head>
+
+<body>
+
+    <!-- 🔼 Add Video Button -->
+    <div class="file-picker">
+        <button class="fancy-btn" onclick="triggerFilePicker()">➕ Add Video</button>
+        <input type="file" id="fileFromHistory" accept="video/*" hidden />
+    </div>
+
+    <h1>Watch History</h1>
+
+    <div class="history-container" id="historyContainer"></div>
+    <div class="empty" id="emptyMsg" style="display: none;">No videos watched yet.</div>
+
+    <script>
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleString();
+        }
+
+        const container = document.getElementById("historyContainer");
+        const emptyMsg = document.getElementById("emptyMsg");
+        const history = JSON.parse(localStorage.getItem("videoHistory")) || [];
+
+        if (history.length === 0) {
+            emptyMsg.style.display = "block";
+        } else {
+            history.sort((a, b) => new Date(b.lastPlayedAt) - new Date(a.lastPlayedAt));
+            history.forEach(video => {
+                const card = document.createElement("div");
+                card.className = "video-card";
+                card.innerHTML = `
+          <img src="${video.thumbnail}" alt="Thumbnail">
+          <div class="video-name">${video.name}</div>
+          <div class="video-meta">Duration: ${video.duration || "N/A"}</div>
+          <div class="video-meta">Watched: ${formatDate(video.lastPlayedAt)}</div>
+        `;
+                container.appendChild(card);
+            });
+        }
+
+        function triggerFilePicker() {
+            document.getElementById("fileFromHistory").click();
+        }
+
+        document.getElementById("fileFromHistory").addEventListener("change", function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    sessionStorage.setItem("videoToPlay", file.name);
+                    sessionStorage.setItem("videoBlobURL", e.target.result);
+                    window.location.href = "index.html";
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
